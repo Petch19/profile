@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfolio – นันทวัฒน์</title>
+  <meta name="description" content="ผลงาน ประวัติ และทักษะของฉัน" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0b0e14;        /* พื้นหลังเข้มทะมึน */
+      --card: #111626;      /* การ์ด */
+      --muted: #9aa4b2;     /* ตัวอักษรรอง */
+      --text: #e5e7eb;      /* ตัวอักษรหลัก */
+      --brand: #6ee7b7;     /* เขียวมิ้นต์ */
+      --brand-2: #60a5fa;   /* ฟ้า */
+      --ring: rgba(110, 231, 183, .35);
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial; color:var(--text); background:radial-gradient(1200px 800px at 10% -10%, rgba(96,165,250,.25), transparent 60%), radial-gradient(1000px 600px at 110% 10%, rgba(110,231,183,.15), transparent 60%), var(--bg);
+    }
+    a{color:inherit; text-decoration:none}
+    img{max-width:100%; display:block}
+    /* Layout */
+    .container{width:min(1100px, 92%); margin-inline:auto}
+    .grid{display:grid; gap:22px}
+    .btn{
+      display:inline-flex; align-items:center; gap:10px; padding:12px 18px; border-radius:12px; font-weight:600; border:1px solid transparent; box-shadow:var(--shadow); transition:.2s ease; backdrop-filter:saturate(120%) blur(4px);
+    }
+    .btn:hover{transform:translateY(-1.5px)}
+    .btn-primary{background:linear-gradient(135deg, var(--brand), var(--brand-2)); color:#071118}
+    .btn-ghost{background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.08)}
+    .chip{display:inline-flex; padding:6px 10px; border-radius:999px; font-size:12px; color:#0b0e14; background:linear-gradient(135deg, var(--brand), var(--brand-2)); font-weight:700; letter-spacing:.3px}
+
+    /* Header */
+    header{position:sticky; top:0; z-index:50; backdrop-filter:blur(10px); background:rgba(11,14,20,.6); border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav{display:flex; align-items:center; justify-content:space-between; padding:14px 0}
+    .logo{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.3px}
+    .logo-badge{width:30px; height:30px; border-radius:10px; display:grid; place-items:center; background:linear-gradient(135deg,var(--brand),var(--brand-2)); color:#071118; box-shadow:var(--shadow)}
+    .nav-links{display:flex; gap:18px}
+    .nav a{padding:8px 12px; border-radius:10px}
+    .nav a:hover{background:rgba(255,255,255,.06)}
+    .menu-btn{display:none}
+    @media (max-width: 760px){
+      .nav-links{display:none}
+      .menu-btn{display:block}
+      .mobile-menu{display:none; position:absolute; top:100%; left:0; right:0; background:rgba(11,14,20,.96); border-bottom:1px solid rgba(255,255,255,.06)}
+      .mobile-menu.open{display:block}
+      .mobile-menu a{display:block; padding:14px 20px; border-top:1px solid rgba(255,255,255,.06)}
+    }
+
+    /* Hero */
+    .hero{padding:70px 0 30px}
+    .hero-wrap{display:grid; grid-template-columns: 1.4fr .9fr; gap:40px; align-items:center}
+    .hero h1{font-size:clamp(28px, 6vw, 56px); line-height:1.05; margin:12px 0}
+    .hero p{font-size:clamp(15px, 2.5vw, 18px); color:var(--muted)}
+    .hero .cta{display:flex; flex-wrap:wrap; gap:12px; margin-top:18px}
+    .hero-card{border:1px solid rgba(255,255,255,.06); background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03)); border-radius:var(--radius); padding:20px; box-shadow:var(--shadow)}
+    .avatar{border-radius:16px; aspect-ratio: 4/5; object-fit:cover; border:1px solid rgba(255,255,255,.06)}
+    @media (max-width: 960px){.hero-wrap{grid-template-columns:1fr}}
+
+    /* Sections */
+    section{padding:40px 0}
+    .section-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:16px}
+    h2{font-size: clamp(22px, 4.2vw, 34px); margin:0}
+    .card{background:var(--card); border:1px solid rgba(255,255,255,.06); border-radius:var(--radius); padding:20px; box-shadow:var(--shadow)}
+
+    /* About */
+    .about p{color:var(--muted); margin:0}
+
+    /* Skills */
+    .skills-wrap{display:flex; flex-wrap:wrap; gap:10px}
+    .skill{padding:8px 12px; border-radius:999px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.08); font-weight:600; font-size:14px}
+
+    /* Projects */
+    .projects{grid-template-columns: repeat(12, 1fr)}
+    .project{grid-column: span 6; display:grid; gap:12px}
+    .project .thumb{border-radius:14px; overflow:hidden; border:1px solid rgba(255,255,255,.06)}
+    .project h3{margin:0}
+    .project p{color:var(--muted); margin:0}
+    .project .tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:6px}
+    .tag{font-size:12px; padding:6px 10px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.08); border-radius:999px}
+    @media (max-width: 960px){.project{grid-column: span 12}}
+
+    /* Contact */
+    form{display:grid; gap:12px}
+    .input{width:100%; padding:12px 14px; border-radius:12px; border:1px solid rgba(255,255,255,.08); background:rgba(255,255,255,.04); color:var(--text)}
+    .input:focus{outline:none; box-shadow:0 0 0 4px var(--ring)}
+    textarea.input{min-height:120px; resize:vertical}
+
+    /* Footer */
+    footer{padding:40px 0; color:var(--muted)}
+    .social{display:flex; gap:10px}
+    .social a{padding:10px 12px; border-radius:12px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.08)}
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <a class="logo" href="#top" aria-label="กลับไปด้านบน">
+        <span class="logo-badge">★</span>
+        <span>Portfolio</span>
+      </a>
+      <nav class="nav-links" aria-label="เมนูหลัก">
+        <a href="#about">เกี่ยวกับฉัน</a>
+        <a href="#skills">ทักษะ</a>
+        <a href="#projects">ผลงาน</a>
+        <a href="#contact">ติดต่อ</a>
+      </nav>
+      <button class="menu-btn btn-ghost" aria-label="เปิดเมนู" onclick="toggleMenu()">เมนู</button>
+    </div>
+    <div id="mobileMenu" class="mobile-menu container">
+      <a href="#about" onclick="toggleMenu(false)">เกี่ยวกับฉัน</a>
+      <a href="#skills" onclick="toggleMenu(false)">ทักษะ</a>
+      <a href="#projects" onclick="toggleMenu(false)">ผลงาน</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-wrap">
+        <div>
+          <span class="chip">พร้อมร่วมงาน • Freelance/Full‑time</span>
+          <h1>สวัสดี ฉันคือ <span style="background:linear-gradient(135deg,var(--brand),var(--brand-2)); -webkit-background-clip:text; background-clip:text; color:transparent">นันทวัฒน์ สุเมธวรรณ</span><br/> นักพัฒนาเว็บ</h1>
+          <p>ฉันสร้างเว็บไซต์ที่สวยงาม เร็ว และใช้งานง่าย ตั้งแต่หน้า Landing ไปจนถึง Web App ครบวงจร เน้นประสบการณ์ผู้ใช้และผลลัพธ์ทางธุรกิจ</p>
+        </div>
+        <div class="hero-card">
+          <img class="avatar" src="image/IMG20240904183751.jpg" alt="ภาพโปรไฟล์หรือภาพทำงาน" />
+          <div style="margin-top:12px; color:var(--muted)"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <h2>เกี่ยวกับฉัน</h2>
+        </div>
+        <div class="card about">
+          <p>ฉันมีประสบการณ์ในการพัฒนาเว็บไซต์ด้วย HTML, CSS, JavaScript และเฟรมเวิร์คยอดนิยม เช่น React/Next.js รักการออกแบบที่เรียบง่ายและมีประสิทธิภาพ สนใจเรื่อง Performance, Accessibility และ UX เป็นพิเศษ</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-head">
+          <h2>ทักษะ</h2>
+        </div>
+        <div class="card skills-wrap">
+          <span class="skill">HTML5</span>
+          <span class="skill">CSS3 / SCSS</span>
+          <span class="skill">JavaScript (ES6+)</span>
+          <span class="skill">React / Next.js</span>
+          <span class="skill">Node.js</span>
+          <span class="skill">PHP / MySQL</span>
+          <span class="skill">UI/UX</span>
+          <span class="skill">Git</span>
+          <span class="skill">Figma</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-head">
+          <h2>ผลงานเด่น</h2>
+          <a class="btn btn-ghost" href="#">ดูทั้งหมด</a>
+        </div>
+        <div class="grid projects">
+          <article class="project card">
+            <a class="thumb" href="#" aria-label="Project A">
+              <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop" alt="ภาพหน้าจอโปรเจกต์ A"/>
+            </a>
+            <div>
+              <h3>Project A – เว็บแอปสำหรับจัดการงาน</h3>
+              <p>แอปช่วยติดตามงานและทีมแบบเรียลไทม์ มีระบบ Kanban และแดชบอร์ดวิเคราะห์</p>
+              <div class="tags">
+                <span class="tag">React</span>
+                <span class="tag">Node.js</span>
+                <span class="tag">MongoDB</span>
+              </div>
+            </div>
+          </article>
+          <article class="project card">
+            <a class="thumb" href="#" aria-label="Project B">
+              <img src="https://images.unsplash.com/photo-1522199710521-72d69614c702?q=80&w=1200&auto=format&fit=crop" alt="ภาพหน้าจอโปรเจกต์ B"/>
+            </a>
+            <div>
+              <h3>Project B – เว็บไซต์บริษัทสมัยใหม่</h3>
+              <p>เน้นความเร็ว SEO ดี ใช้มาตรฐานการเข้าถึง WCAG และรองรับหลายภาษา</p>
+              <div class="tags">
+                <span class="tag">Next.js</span>
+                <span class="tag">TypeScript</span>
+                <span class="tag">Edge SSR</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-head">
+          <h2>ติดต่อ</h2>
+        </div>
+        <div class="card">
+          <form onsubmit="event.preventDefault(); alert('ขอบคุณที่ติดต่อ! (ตัวอย่างฟอร์ม)');">
+            <div class="grid" style="grid-template-columns:1fr 1fr; gap:12px">
+              <input class="input" placeholder="ชื่อ" required />
+              <input class="input" type="email" placeholder="อีเมล" required />
+            </div>
+            <input class="input" placeholder="หัวข้อ" required />
+            <textarea class="input" placeholder="ข้อความ" required></textarea>
+            <div style="display:flex; gap:10px; align-items:center">
+              <button class="btn btn-primary" type="submit">ส่งข้อความ</button>
+              <div class="social" aria-label="โซเชียลมีเดีย">
+                <a href="https://github.com/Petch19" title="GitHub">GitHub</a>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap">
+      <div>© <span id="y"></span> นันทวัฒน์ สุเมธวรรณ. สงวนลิขสิทธิ์</div>
+      <div style="display:flex; gap:8px; align-items:center">
+        <span style="color:var(--muted)">สร้างด้วย HTML/CSS</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const yearEl = document.getElementById('y');
+    if(yearEl) yearEl.textContent = new Date().getFullYear();
+    function toggleMenu(force){
+      const m = document.getElementById('mobileMenu');
+      if(!m) return; 
+      if(typeof force === 'boolean'){ m.classList.toggle('open', force); return; }
+      m.classList.toggle('open');
+    }
+  </script>
+</body>
+</html>
